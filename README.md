@@ -84,19 +84,17 @@ You will implement a script with the following design principles:
 
 ### Task 3: Develop and Run Your Script
 
-#### Step 1: Create a script called `generate_log.py`
+#### Step 1: Run `generate_log.py`
 
-```python
-from datetime import datetime
+`generate_log.py` writes a few sample events to a dated text file in the
+current directory and prints the filename when it finishes. Set up the
+environment and run it from the repository root:
 
-log_data = ["User logged in", "User updated profile", "Report exported"]
-filename = f"log_{datetime.now().strftime('%Y%m%d')}.txt"
-
-with open(filename, "w") as file:
-    for entry in log_data:
-        file.write(f"{entry}\n")
-
-print(f"Log written to {filename}")
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+python generate_log.py
 ```
 
 #### Step 2: Add an API integration using `requests`
